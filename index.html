@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Niranjan Reddy — Education Technologist</title>
+<meta name="description" content="UPSC aspirant, app builder, and education technology enthusiast. Founder of HobbyStreak.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg: #111111;
+  --sidebar: #1a1a1a;
+  --card: #1e1e1e;
+  --card2: #252525;
+  --border: #2a2a2a;
+  --text: #e8e8e8;
+  --muted: #888;
+  --muted2: #aaa;
+  --accent: #e07b39;
+  --accent2: #f0a060;
+  --white: #ffffff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+/* LAYOUT */
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 40px auto;
+  gap: 24px;
+  padding: 0 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: sticky;
+  top: 40px;
+  height: fit-content;
+  background: var(--sidebar);
+  border-radius: 20px;
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.avatar-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  border: 2px solid var(--border);
+  overflow: hidden;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  background: #4CAF50;
+  border-radius: 50%;
+  border: 2px solid var(--sidebar);
+}
+
+.sidebar-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.sidebar-badge {
+  background: var(--card2);
+  color: var(--muted2);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 20px;
+}
+
+.contact-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card2);
+  border-radius: 10px;
+  padding: 11px 14px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.contact-item:hover { background: #2e2e2e; }
+
+.contact-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--card);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-info .ci-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1px;
+}
+
+.contact-info .ci-val {
+  font-size: 0.75rem;
+  color: var(--text);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.social-row {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 38px;
+  height: 38px;
+  background: var(--card2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+}
+
+.social-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* MAIN CONTENT */
+.main {
+  background: var(--sidebar);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  color: var(--accent);
+  background: rgba(224,123,57,0.1);
+}
+
+.tab:hover:not(.active) { color: var(--text); background: var(--card2); }
+
+/* PAGES */
+.page { display: none; padding: 36px 32px; }
+.page.active { display: block; }
+
+/* PAGE HEADER */
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.title-underline {
+  width: 40px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+
+/* ABOUT PAGE */
+.about-desc {
+  font-size: 0.88rem;
+  color: var(--muted2);
+  line-height: 1.85;
+  font-weight: 300;
+  margin-bottom: 14px;
+}
+
+.what-doing {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 32px 0 20px;
+}
+
+.doing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.doing-card {
+  background: var(--card2);
+  border-radius: 14px;
+  padding: 22px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+.doing-card:hover { border-color: var(--accent); }
+
+.doing-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.doing-card h4 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 5px;
+}
+
+.doing-card p {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* SKILLS */
+.skills-section h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.skill-group {
+  margin-bottom: 24px;
+}
+
+.skill-group-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  color: var(--muted2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+/* RESUME PAGE */
+.resume-section { margin-bottom: 36px; }
+
+.resume-section-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resume-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.resume-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--card2);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.resume-item:hover { border-color: var(--accent); }
+
+.resume-item h4 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+
+.resume-item .org {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.resume-item ul {
+  margin-left: 14px;
+  margin-top: 6px;
+}
+
+.resume-item ul li {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.65;
+  font-weight: 300;
+  margin-bottom: 3px;
+}
+
+.resume-date {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--card);
+  padding: 4px 10px;
+  border-radius: 50px;
+  height: fit-content;
+}
+
+.resume-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ACHIEVEMENTS */
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--card2);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+.achievement-item:hover { border-color: var(--accent); }
+
+.ach-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.achievement-item p {
+  font-size: 0.82rem;
+  color: var(--muted2);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.achievement-item p strong { color: var(--white); font-weight: 600; }
+
+/* PORTFOLIO PAGE */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.portfolio-card {
+  background: var(--card2);
+  border-radius: 16px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+.portfolio-card:hover { border-color: var(--accent); }
+
+.port-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.port-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.port-sub {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.port-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(76,175,80,0.1);
+  border: 1px solid rgba(76,175,80,0.3);
+  color: #6ee7b7;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 50px;
+}
+
+.live-dot {
+  width: 5px; height: 5px;
+  background: #6ee7b7;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+.port-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 18px;
+}
+
+.port-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.port-tag {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.port-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.port-link:hover { background: var(--accent2); }
+
+.port-link2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--muted2);
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  margin-left: 10px;
+}
+
+.port-link2:hover { border-color: var(--accent); color: var(--accent); }
+
+/* CONTACT PAGE */
+.contact-form-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.contact-info-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.contact-info-card:hover { border-color: var(--accent); }
+
+.cic-icon {
+  width: 42px; height: 42px;
+  background: rgba(224,123,57,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.cic-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.cic-value {
+  font-size: 0.82rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.map-placeholder {
+  margin-top: 28px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.map-placeholder span { font-size: 1.8rem; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; margin: 0; padding: 16px; gap: 16px; }
+  .sidebar { position: static; }
+  .doing-grid { grid-template-columns: 1fr; }
+  .contact-form-section { grid-template-columns: 1fr; }
+  .tabs { justify-content: flex-start; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="avatar-wrap">
+      <div class="avatar">🧑‍💻</div>
+      <div class="online-dot"></div>
+    </div>
+
+    <div class="sidebar-name">M. Niranjan Reddy</div>
+    <div class="sidebar-badge">Education Technologist</div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="contact-list">
+      <a href="mailto:mentlaniranjanreddy@gmail.com" class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info">
+          <div class="ci-label">Email</div>
+          <div class="ci-val">mentlaniranjanreddy@gmail.com</div>
+        </div>
+      </a>
+
+      <a href="tel:7013123635" class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info">
+          <div class="ci-label">Phone</div>
+          <div class="ci-val">+91 7013123635</div>
+        </div>
+      </a>
+
+      <div class="contact-item" style="cursor:default">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <div class="ci-label">Location</div>
+          <div class="ci-val">Hyderabad, India</div>
+        </div>
+      </div>
+
+      <a href="https://niranjanreddy999.substack.com" target="_blank" class="contact-item">
+        <div class="contact-icon">✍</div>
+        <div class="contact-info">
+          <div class="ci-label">Substack</div>
+          <div class="ci-val">niranjanreddy999.substack.com</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/niranjan-reddy999" target="_blank" class="social-btn" title="LinkedIn">in</a>
+      <a href="https://github.com/Niranjan-reddy99" target="_blank" class="social-btn" title="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.333-1.755-1.333-1.755-1.09-.745.083-.73.083-.73 1.205.085 1.838 1.237 1.838 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.42-1.305.763-1.605-2.665-.3-5.467-1.332-5.467-5.93 0-1.31.468-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.52 11.52 0 013.003-.404c1.02.005 2.045.138 3.003.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.652.243 2.873.12 3.176.77.84 1.232 1.91 1.232 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .32.216.694.825.576C20.565 21.796 24 17.298 24 12c0-6.63-5.373-12-12-12z"/></svg>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.hobbystreak.app" target="_blank" class="social-btn" title="HobbyStreak">📱</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" onclick="showPage('about', this)">About</button>
+      <button class="tab" onclick="showPage('resume', this)">Resume</button>
+      <button class="tab" onclick="showPage('portfolio', this)">Portfolio</button>
+      <button class="tab" onclick="showPage('contact', this)">Contact</button>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div class="page active" id="page-about">
+      <h1 class="page-title">About Me</h1>
+      <div class="title-underline"></div>
+
+      <p class="about-desc">
+        I am a Political Science graduate from the University of Delhi with a Master's from IGNOU, and a serious competitive exam aspirant who cleared the Group-I State PSC Preliminary three times and secured Rank 698 in TGPSC Group-II in 2025. This background gave me a precise, ground-level understanding of what Indian students need to succeed.
+      </p>
+
+      <p class="about-desc">
+        From that experience, I independently built and launched <strong style="color:var(--white)">HobbyStreak</strong> — a habit-building app now live on the Google Play Store — without a technical team or external funding. I write on governance, public policy, and socio-political issues on Substack, simplifying complex topics for aspirants and curious readers.
+      </p>
+
+      <p class="about-desc">
+        I sit at a rare intersection: <strong style="color:var(--white)">deep domain expertise</strong> in education and policy, combined with a <strong style="color:var(--white)">builder's ability</strong> to ship real products. If you are looking for someone who understands the problem from the inside and can contribute to solving it — that is who I am.
+      </p>
+
+      <div class="what-doing">What I'm Doing</div>
+
+      <div class="doing-grid">
+        <div class="doing-card">
+          <div class="doing-icon">📱</div>
+          <div>
+            <h4>App Development</h4>
+            <p>Building and shipping functional mobile applications from concept to the Play Store — independently and without a technical team.</p>
+          </div>
+        </div>
+        <div class="doing-card">
+          <div class="doing-icon">✍️</div>
+          <div>
+            <h4>Content & Writing</h4>
+            <p>Publishing articles on governance, public policy, ethics, and socio-political developments via Substack for aspirants and readers.</p>
+          </div>
+        </div>
+        <div class="doing-card">
+          <div class="doing-icon">🏛️</div>
+          <div>
+            <h4>Policy Research</h4>
+            <p>Research-oriented analysis of governance, public policy, and socio-economic issues with a focus on clarity and accuracy.</p>
+          </div>
+        </div>
+        <div class="doing-card">
+          <div class="doing-icon">🎓</div>
+          <div>
+            <h4>Education Advisory</h4>
+            <p>Guiding aspirants with answer review, strategy notes, and preparation plans — backed by firsthand exam experience.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS INLINE -->
+      <div class="skills-section">
+        <h3>Skills</h3>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Research & Analysis</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Academic Research</span>
+            <span class="skill-tag">Policy Evaluation</span>
+            <span class="skill-tag">Critical Analysis</span>
+            <span class="skill-tag">Field Research</span>
+            <span class="skill-tag">Data Collection</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Writing & Communication</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Content Writing</span>
+            <span class="skill-tag">Blog Writing</span>
+            <span class="skill-tag">Editorial Review</span>
+            <span class="skill-tag">Report Writing</span>
+            <span class="skill-tag">Substack Publishing</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Technology & Tools</div>
+          <div class="skill-tags">
+            <span class="skill-tag">App Development</span>
+            <span class="skill-tag">Supabase</span>
+            <span class="skill-tag">Capacitor</span>
+            <span class="skill-tag">Excel</span>
+            <span class="skill-tag">PowerPoint</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Domain Knowledge</div>
+          <div class="skill-tags">
+            <span class="skill-tag">UPSC / State PSC</span>
+            <span class="skill-tag">International Relations</span>
+            <span class="skill-tag">Governance & Policy</span>
+            <span class="skill-tag">Macro Economics</span>
+            <span class="skill-tag">Political Institutions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUME PAGE -->
+    <div class="page" id="page-resume">
+      <h1 class="page-title">Resume</h1>
+      <div class="title-underline"></div>
+
+      <!-- EDUCATION -->
+      <div class="resume-section">
+        <div class="resume-section-title">Education</div>
+
+        <div class="resume-item">
+          <div>
+            <h4>M.A in Political Science</h4>
+            <div class="org">IGNOU</div>
+            <div class="resume-desc">Coursework: International Relations, Foreign Policy, SDGs, International Institutions (UN, IMF, World Bank)</div>
+          </div>
+          <div class="resume-date">2023 – 2025</div>
+        </div>
+
+        <div class="resume-item">
+          <div>
+            <h4>B.A in Political Science & Economics</h4>
+            <div class="org">University of Delhi</div>
+            <div class="resume-desc">Coursework: Game Theory, International Relations, Political Institutions, Macro Economics</div>
+          </div>
+          <div class="resume-date">2016 – 2019</div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="resume-section">
+        <div class="resume-section-title">Experience & Research</div>
+
+        <div class="resume-item">
+          <div>
+            <h4>Founder — HobbyStreak</h4>
+            <div class="org">Independent Project · Play Store</div>
+            <ul>
+              <li>Independently conceptualised, built, and launched a live Android habit-tracking application</li>
+              <li>Acquired users organically through community engagement with zero advertising spend</li>
+              <li>Managed full product lifecycle — from ideation to deployment and ongoing updates</li>
+            </ul>
+          </div>
+          <div class="resume-date">2024 – Present</div>
+        </div>
+
+        <div class="resume-item">
+          <div>
+            <h4>Contributing Author</h4>
+            <div class="org">Substack — niranjanreddy999.substack.com</div>
+            <ul>
+              <li>Authored articles on governance, public policy, ethics, and socio-political developments</li>
+              <li>Simplified complex topics for a general audience of aspirants and curious readers</li>
+              <li>Engaged readers through storytelling and evidence-backed insights</li>
+            </ul>
+          </div>
+          <div class="resume-date">2025 – Present</div>
+        </div>
+
+        <div class="resume-item">
+          <div>
+            <h4>Field Research — Urban Informality</h4>
+            <div class="org">Seemapuri, Delhi</div>
+            <ul>
+              <li>Conducted field research on socio-economic conditions of ragpicker communities</li>
+              <li>Collected data from 100+ individuals through observation, interviews and community interaction</li>
+              <li>Contributed to documentation on informal labour, waste management, and urban marginalisation</li>
+            </ul>
+          </div>
+          <div class="resume-date">2019</div>
+        </div>
+
+        <div class="resume-item">
+          <div>
+            <h4>Executive Member — Women Development Cell</h4>
+            <div class="org">Sri Venkateswara College, University of Delhi</div>
+            <ul>
+              <li>Led gender sensitization workshops engaging 300+ students in dialogues on equality</li>
+              <li>Partnered with health organisations for Breast Cancer Awareness campaigns</li>
+            </ul>
+          </div>
+          <div class="resume-date">2017 – 2019</div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="resume-section">
+        <div class="resume-section-title">Achievements</div>
+        <div class="achievement-list">
+          <div class="achievement-item">
+            <div class="ach-icon">🏆</div>
+            <p><strong>Cleared Group-I State PSC Preliminary Thrice</strong> — Telangana, 2022, 2023 & 2024</p>
+          </div>
+          <div class="achievement-item">
+            <div class="ach-icon">🥇</div>
+            <p><strong>Secured Rank 698 in TGPSC Group-II</strong> — Telangana, 2025</p>
+          </div>
+          <div class="achievement-item">
+            <div class="ach-icon">📱</div>
+            <p><strong>Built and launched HobbyStreak</strong> on Google Play Store — independently, without a technical team or external funding</p>
+          </div>
+          <div class="achievement-item">
+            <div class="ach-icon">🤝</div>
+            <p><strong>Mentored 100+ UPSC aspirants</strong> — by reviewing answers, sharing strategy notes, and guiding preparation plans</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div class="page" id="page-portfolio">
+      <h1 class="page-title">Portfolio</h1>
+      <div class="title-underline"></div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-card">
+          <div class="port-header">
+            <div>
+              <div class="port-title">HobbyStreak</div>
+              <div class="port-sub">Android App · Habit Tracking</div>
+            </div>
+            <div class="port-live"><div class="live-dot"></div> Live</div>
+          </div>
+          <p class="port-desc">
+            A habit-building Android application that helps users maintain consistency with their personal hobbies through daily streak tracking. Independently conceptualised, built, and launched without a technical team or external investment. Achieved organic user acquisition through community engagement with zero ad spend.
+          </p>
+          <div class="port-tags">
+            <span class="port-tag">Android</span>
+            <span class="port-tag">Supabase</span>
+            <span class="port-tag">Capacitor</span>
+            <span class="port-tag">Play Store</span>
+            <span class="port-tag">Habit Psychology</span>
+            <span class="port-tag">Organic Growth</span>
+          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.hobbystreak.app" target="_blank" class="port-link">View on Play Store →</a>
+        </div>
+
+        <div class="portfolio-card">
+          <div class="port-header">
+            <div>
+              <div class="port-title">Substack — Policy & Governance Writing</div>
+              <div class="port-sub">Writing · Public Policy · Current Affairs</div>
+            </div>
+          </div>
+          <p class="port-desc">
+            A Substack publication covering governance, public policy, ethics, and socio-political developments. Written for UPSC aspirants and curious readers — simplifying complex institutional and policy topics through evidence-backed storytelling.
+          </p>
+          <div class="port-tags">
+            <span class="port-tag">Governance</span>
+            <span class="port-tag">Public Policy</span>
+            <span class="port-tag">Ethics</span>
+            <span class="port-tag">Current Affairs</span>
+            <span class="port-tag">UPSC</span>
+          </div>
+          <a href="https://niranjanreddy999.substack.com" target="_blank" class="port-link">Read on Substack →</a>
+        </div>
+
+        <div class="portfolio-card">
+          <div class="port-header">
+            <div>
+              <div class="port-title">Field Research — Urban Informality</div>
+              <div class="port-sub">Research · Socio-Economics · Delhi</div>
+            </div>
+          </div>
+          <p class="port-desc">
+            Conducted field research on the socio-economic conditions of ragpicker communities in Seemapuri, Delhi. Collected data from 100+ individuals through direct observation and interviews. Contributed to documentation analysing informal labour, waste management, and urban marginalisation.
+          </p>
+          <div class="port-tags">
+            <span class="port-tag">Field Research</span>
+            <span class="port-tag">Urban Studies</span>
+            <span class="port-tag">Social Policy</span>
+            <span class="port-tag">Data Collection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div class="page" id="page-contact">
+      <h1 class="page-title">Contact</h1>
+      <div class="title-underline"></div>
+
+      <p class="about-desc" style="margin-bottom:28px">
+        Open to advisory roles, education technology collaborations, content projects, and meaningful conversations. I respond within 24 hours.
+      </p>
+
+      <div class="contact-form-section">
+        <a href="mailto:mentlaniranjanreddy@gmail.com" class="contact-info-card">
+          <div class="cic-icon">✉️</div>
+          <div>
+            <div class="cic-label">Email</div>
+            <div class="cic-value">mentlaniranjanreddy@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:7013123635" class="contact-info-card">
+          <div class="cic-icon">📞</div>
+          <div>
+            <div class="cic-label">Phone</div>
+            <div class="cic-value">+91 7013123635</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/niranjan-reddy999" target="_blank" class="contact-info-card">
+          <div class="cic-icon" style="font-size:0.9rem;font-weight:700;color:var(--accent)">in</div>
+          <div>
+            <div class="cic-label">LinkedIn</div>
+            <div class="cic-value">niranjan-reddy999</div>
+          </div>
+        </a>
+        <a href="https://niranjanreddy999.substack.com" target="_blank" class="contact-info-card">
+          <div class="cic-icon">✍️</div>
+          <div>
+            <div class="cic-label">Substack</div>
+            <div class="cic-value">niranjanreddy999.substack.com</div>
+          </div>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.hobbystreak.app" target="_blank" class="contact-info-card">
+          <div class="cic-icon">📱</div>
+          <div>
+            <div class="cic-label">HobbyStreak App</div>
+            <div class="cic-value">View on Google Play Store</div>
+          </div>
+        </a>
+        <div class="contact-info-card" style="cursor:default">
+          <div class="cic-icon">📍</div>
+          <div>
+            <div class="cic-label">Location</div>
+            <div class="cic-value">Hyderabad, Telangana, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <span>🗺️</span>
+        <p>Hyderabad, Telangana, India</p>
+        <p style="font-size:0.72rem;color:var(--muted);margin-top:4px">Available for remote collaboration globally</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
